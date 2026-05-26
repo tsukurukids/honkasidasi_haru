@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>読書冊数管理ツール</title>
+    <!-- 🎨 画面のデザインを読み込むよ -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 🎯 アプリの上の部分（ヘッダー） 最初は隠しておくよ -->
+        <header id="mainHeader" class="hidden">
+            <div class="header-left">
+                <h1>📚 読書グラフ</h1>
+                <div class="year-nav">
+                    <button id="prevYearBtn" class="nav-btn">◀</button>
+                    <span id="yearDisplay">2025年</span>
+                    <button id="nextYearBtn" class="nav-btn">▶</button>
+                </div>
+            </div>
+            <div class="header-right" id="headerNormal">
+                <button id="siteFullscreenBtn" class="icon-btn">📺 全画面</button>
+                <button id="startEditBtn" class="edit-btn">🗑 えらんで消す</button>
+                <button id="logoutBtn" class="icon-btn">🚪 ログアウト</button>
+                <button id="deleteAccountBtn" class="icon-btn" style="color: var(--danger); border-color: var(--danger);">👋 アカウントを消す</button>
+            </div>
+            <div class="header-right hidden" id="headerEdit">
+                <button id="bulkDeleteBtn" class="bulk-delete-btn">えらんだ学級を消す</button>
+                <button id="cancelEditBtn" class="cancel-edit-btn">やめる</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 🚪 ログイン画面 -->
+            <section id="loginView" class="view">
+                <div class="input-box" style="text-align: center; margin-top: 20px;">
+                    <h2>ログイン</h2>
+                    <p>名前と合言葉を入れてね</p>
+                    <input type="text" id="loginUserName" placeholder="なまえ" style="font-size:1.2rem; padding:10px; width:80%; margin-bottom:10px; border-radius:10px; border:2px solid #e2e8f0;">
+                    <input type="password" id="loginPassword" placeholder="合言葉" style="font-size:1.2rem; padding:10px; width:80%; margin-bottom:20px; border-radius:10px; border:2px solid #e2e8f0;">
+                    <br>
+                    <button id="loginBtn" class="save-btn">ログイン</button>
+                </div>
+                <div class="input-box" style="text-align: center; margin-top: 20px;">
+                    <h2>新しく作る</h2>
+                    <p>自分のアカウントを作ろう！</p>
+                    <input type="text" id="createUserName" placeholder="なまえ" style="font-size:1.2rem; padding:10px; width:80%; margin-bottom:10px; border-radius:10px; border:2px solid #e2e8f0;">
+                    <input type="password" id="createPassword" placeholder="合言葉" style="font-size:1.2rem; padding:10px; width:80%; margin-bottom:20px; border-radius:10px; border:2px solid #e2e8f0;">
+                    <br>
+                    <button id="createAccountBtn" class="save-btn" style="background-color: var(--primary);">アカウントを作る</button>
+                </div>
+            </section>
+
+            <!-- 🏠 学級一覧画面（最初は隠しておくよ） -->
+            <section id="listView" class="view hidden" style="padding-bottom: 100px;">
+                <div id="classList" class="class-grid"></div>
+                <button id="showAddModalBtn" class="fab">＋</button>
+            </section>
+
+            <!-- 📖 学級の中を見る画面 -->
+            <section id="detailView" class="view hidden">
+                <div class="detail-top">
+                    <div class="detail-title-area">
+                        <button id="backBtn" class="back-btn">🏠 ホーム</button>
+                        <h2 id="currentClassName">学級名</h2>
+                    </div>
+                </div>
+                <div id="detailContent">
+                    <div class="chart-box">
+                        <canvas id="readingChart"></canvas>
+                        <button id="expandChartBtn" class="expand-btn">🔍 大きくする</button>
+                    </div>
+                    <div class="input-box">
+                        <div class="month-selector">
+                            <label><span id="selectedMonthLabel">4</span>月の読書</label>
+                            <input type="range" id="monthSlider" min="0" max="11" value="0">
+                        </div>
+                        <div class="save-area">
+                            <input type="number" id="bookCountInput" min="0" value="0">
+                            <span>冊</span>
+                            <button id="saveDataBtn" class="save-btn">保存する</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="noDataMessage" class="no-data-msg hidden">
+                    <p>この年度には、この学級はありません。</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- ＋ クラスを作る画面 -->
+        <div id="addModal" class="modal hidden">
+            <div class="modal-content">
+                <h3>新しい学級の名前</h3>
+                <input type="text" id="newClassName" placeholder="例：1年1組">
+                <div class="modal-btns">
+                    <button id="cancelAddBtn" class="cancel-btn">やめる</button>
+                    <button id="confirmAddBtn" class="confirm-btn">作る！</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔍 グラフを大きくする画面 -->
+        <div id="fullscreenOverlay" class="hidden">
+            <canvas id="fullscreenChart"></canvas>
+            <button id="closeExpandBtn" class="close-btn">✖ 閉じる</button>
+        </div>
+    </div>
+
+    <!-- 🤖 アプリを動かすプログラムを読み込むよ -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+/* 🎨 デザインの設定 */
+:root {
+    --primary: #4f46e5;
+    /* メインの青色 */
+    --secondary: #10b981;
+    /* 保存ボタンの緑色 */
+    --bg: #f8fafc;
+    /* 背景のグレー */
+    --white: #ffffff;
+    --text: #1e293b;
+    --danger: #ef4444;
+    /* 赤色（消すボタンなど） */
+    --accent: #f59e0b;
+    /* オレンジ色 */
+}
+
+body {
+    font-family: "Hiragino Sans", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* 縦の真ん中に置くよ */
+    min-height: 100vh;
+}
+
+/* アプリ全体の入れ物 */
+#app {
+    width: 100%;
+    max-width: 450px; /* 画面が大きすぎたので、少しスリム（450px）にしたよ */
+    min-height: 95vh; /* 縦長になるように95vhに変更したよ */
+    background-color: var(--white);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 20px; /* カドを丸くしてスマホアプリっぽくしたよ */
+    position: relative;
+    margin: 20px 0; /* 上下に少しすき間を空けたよ */
+}
+
+/* ヘッダー */
+header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap; /* 画面が小さくても綺麗に並ぶようにしたよ */
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* 年度をえらぶ「◀ 2025年 ▶」の部分 */
+.year-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    user-select: none;
+}
+
+.nav-btn {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    touch-action: manipulation;
+}
+
+.nav-btn:hover {
+    background-color: #f8fafc;
+}
+
+#yearDisplay {
+    font-weight: bold;
+    font-size: 1.1rem;
+    min-width: 85px;
+    text-align: center;
+}
+
+/* 小さなボタン（全画面ボタンなど） */
+.icon-btn, .edit-btn {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.edit-btn {
+    background-color: white;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.bulk-delete-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.cancel-edit-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* クラス一覧のグリッド */
+.class-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.class-card-wrapper {
+    position: relative;
+}
+
+/* クラスの四角いボタン */
+.class-card {
+    width: 100%;
+    height: 100px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--primary), #818cf8);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #3730a3;
+    transition: transform 0.1s;
+}
+
+.class-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #3730a3;
+}
+
+.delete-checkbox {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 5;
+    accent-color: var(--danger);
+}
+
+/* ＋ボタン（右下にういているやつ） */
+.fab {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    font-size: 2.5rem;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 【学級専用画面】のスタイル */
+.detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.detail-title-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.back-btn {
+    background: #f1f5f9;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+.chart-box {
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 15px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* グラフ（キャンバス）の大きさをちょうどいいサイズに固定するよ */
+.chart-box canvas {
+    width: 100%;
+    height: 250px;
+    display: block;
+}
+
+.expand-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* 入力エリア */
+.input-box {
+    background-color: #f1f5f9;
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.month-selector {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.month-selector label {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.save-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: center;
+}
+
+.save-area input {
+    width: 90px;
+    font-size: 2rem;
+    text-align: center;
+    border: 3px solid var(--primary);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+.save-btn {
+    background-color: var(--secondary);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #065f46;
+}
+
+.save-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #065f46;
+}
+
+/* モーダル：クラス作成画面 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    width: 85%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2rem;
+    margin: 20px 0;
+    box-sizing: border-box;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.modal-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.confirm-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* 共通：絶対に隠すための設定 */
+.hidden {
+    display: none !important;
+}
+
+#fullscreenOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#fullscreenChart {
+    width: 100%;
+    height: 80%;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: none;
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 10px;
+}
